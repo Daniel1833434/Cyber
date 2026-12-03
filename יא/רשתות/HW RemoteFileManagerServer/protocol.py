@@ -36,8 +36,17 @@ def recv_status(**kwargs):
     if json_obj_len == '':
         return ''
 
-    json_obj_str = client_socket.recv(int(json_obj_len)).decode()
-    json_obj = json.loads(json_obj_str)
+    recv_count = 0
+    full_json_str = ""
+
+    while recv_count < int(json_obj_len):
+        chunk = client_socket.recv(min(BUFSIZE, int(json_obj_len) - recv_count)).decode()
+        if not chunk:
+            break
+        full_json_str += chunk
+        recv_count += len(chunk)
+
+    json_obj = json.loads(full_json_str)
 
     file_name = json_obj["file_name"]
     command = json_obj["command"]
@@ -65,8 +74,17 @@ def recv_all(**kwargs):
     if json_obj_len == '':
         return ''
 
-    json_obj_str  = client_socket.recv(int(json_obj_len)).decode()
-    json_obj = json.loads(json_obj_str)
+    recv_count = 0
+    full_json_str = ""
+
+    while recv_count < int(json_obj_len):
+        chunk = client_socket.recv(min(BUFSIZE, int(json_obj_len) - recv_count)).decode()
+        if not chunk:
+            break
+        full_json_str += chunk
+        recv_count += len(chunk)
+
+    json_obj = json.loads(full_json_str)
 
     file_name = json_obj["file_name"]
     file_size = json_obj["file_size"]

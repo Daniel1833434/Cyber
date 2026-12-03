@@ -1,7 +1,8 @@
-DOWNLOAD:hi.txt
-UPLOAD:hi.txt
-DELETE:hi.txt
-DIR:hi
-INFO:hi
 UPLOAD:test.txt
-hi:bye
+INFO:test.txt
+DIR:
+DIR:server_download
+DOWNLOAD:test.txt
+DELETE:test.txt
+DOWNLOAD:test.txt
+UNKNOWN_CMD:test.txt

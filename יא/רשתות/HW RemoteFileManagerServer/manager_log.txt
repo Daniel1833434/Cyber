@@ -1,7 +1,8 @@
-﻿DOWNLOAD:hi.txt = ERROR 404: FILE NOT FOUND 
-UPLOAD:hi.txt = ERROR 404: FILE NOT FOUND 
-DELETE:hi.txt = ERROR 404: FILE NOT FOUND 
-DIR:hi = ERROR 404: DIR NOT FOUND 
-INFO:hi = ERROR 404: FILE NOT FOUND 
-UPLOAD:test.txt = 200 SUCCESS(0 bytes uploaded) 
-hi:bye = ERROR 400: INVALID COMMAND 
+﻿UPLOAD:test.txt = 200 SUCCESS(21 bytes uploaded) 
+INFO:test.txt = 200 SUCCESS (Size: 21, Modified: 03-12-2026 22:24:55) 
+DIR: = 200 SUCCESS (DIR: server_download,) 
+DIR:server_download = 200 SUCCESS (FILE : test.txt,) 
+DOWNLOAD:test.txt = 200 SUCCESS (Saved to C:\Users\Daniel\Desktop\Cyber\יא\רשתות\HW RemoteFileManagerServer\client_downloads\test.txt) 
+DELETE:test.txt = 200 DELETED 
+DOWNLOAD:test.txt = ERROR 404: FILE NOT FOUND 
+UNKNOWN_CMD:test.txt = ERROR 400: INVALID COMMAND 
