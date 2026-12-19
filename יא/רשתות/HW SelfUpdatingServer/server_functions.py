@@ -8,7 +8,7 @@ import sys
 import time
 import server
 import pyautogui
-storage_dir = "server_storage"
+storage_dir = "server_upload"
 
 def find_dirpath(dir,dir_name):
     dir_path = ""
@@ -55,7 +55,7 @@ def delete_dir_functions():
                 delattr(module,name)
 
 def UPLOAD_cmd(filename,command, client_socket):
-    param = prot.recv_all(socket=client_socket, directory=r"server_storage\server_download")
+    param = prot.recv_all(socket=client_socket, directory=storage_dir)
     if not param:
         raise ConnectionAbortedError("Client disconnected before sending file")
     prot.send_status(socket=client_socket, file_name=param, status="SUCCESS")
@@ -168,7 +168,7 @@ def LIST_cmd(filename,command,client_socket):
         prot.send_status(socket=client_socket, file_name=filename, status="ERROR")
 
 def SCREENSHOT_cmd(filename,command,client_socket):
-    storage_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "server_storage")
+    storage_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), storage_dir)
     file_path = os.path.join(storage_path, "screenshot.png")
     try:
         os.makedirs(storage_path, exist_ok=True)
@@ -187,6 +187,10 @@ def UPDATE_cmd(filename,command,client_socket):
     except:
         prot.send_status(socket=client_socket, file_name=filename, status="ERROR")
 
+
+def EXIT_cmd(filename,command,client_socket):
+    prot.send_status(socket=client_socket, file_name=filename, status="SUCCESS")
+    return True
 
 def INVALID_COMMAND(filename,command,client_socket):
     prot.send_status(socket=client_socket, file_name=filename, status="400")

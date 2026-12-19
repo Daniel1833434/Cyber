@@ -105,10 +105,15 @@ def RAND(filename,client_socket):
         return "Unkown Error"
 def EXIT(filename,client_socket):
     try:
-        client_socket.close()
-        return "200 SUCCESS"
-    except:
+        prot.send_status(command="EXIT", file_name=filename, socket=client_socket)
+        status = prot.recv_status(socket=client_socket).get("status")
+        if status == "SUCCESS":
+            return "200 SUCCESS"
+        return "ERROR"
+    except OSError:
         return "Unkown Error"
+    finally:
+        client_socket.close()
 
 def LIST(filename,client_socket):
     prot.send_status(command="LIST", file_name=filename, socket=client_socket)

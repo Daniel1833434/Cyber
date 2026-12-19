@@ -28,7 +28,10 @@ if __name__ == '__main__':
 
             if hasattr(server_functions, f"{command}_cmd"):
                 func = getattr(server_functions, f"{command}_cmd")
-                func(param,command, client_socket)
+                if func(param,command, client_socket) is True:
+                    client_socket.close()
+                    client_socket, client_addr = server_socket.accept()
+                    print(f'Client connected from {client_addr}')
             else:
                 server_functions.INVALID_COMMAND(param,command, client_socket)
 
