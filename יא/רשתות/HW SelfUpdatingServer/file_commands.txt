@@ -1,0 +1,17 @@
+UPLOAD:test.txt
+INFO:test.txt
+DIR:
+DIR:server_download
+DOWNLOAD:test.txt
+DELETE:test.txt
+DOWNLOAD:test.txt
+UNKNOWN_CMD:test.txt
+TIME
+NAME
+RAND
+LIST
+SCREENSHOT
+UPDATE
+EXIT
+NAME
+EXIT

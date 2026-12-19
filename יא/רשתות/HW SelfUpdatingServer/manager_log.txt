@@ -1,0 +1,15 @@
+﻿UPLOAD:test.txt = 200 SUCCESS(21 bytes uploaded) 
+INFO:test.txt = 200 SUCCESS (Size: 21, Modified: 19-12-2026 10:59:09) 
+DIR: = 200 SUCCESS (FILE : screenshot.png,DIR: server_download,) 
+DIR:server_download = 200 SUCCESS (FILE : test.txt,) 
+DOWNLOAD:test.txt = 200 SUCCESS (Saved to C:\Users\Daniel\Desktop\Cyber\יא\רשתות\HW SelfUpdatingServer\client_downloads\test.txt) 
+DELETE:test.txt = 200 DELETED 
+DOWNLOAD:test.txt = ERROR 404: FILE NOT FOUND 
+UNKNOWN_CMD:test.txt = ERROR 400: INVALID COMMAND 
+TIME: = 200 SUCCESS (19-12-2026 10:59:09) 
+NAME: = 200 SUCCESS (Daniel's server) 
+RAND: = 200 SUCCESS (7) 
+LIST: = 200 SUCCESS (DELETE, DIR, DOWNLOAD, INFO, LIST, NAME, RAND, SCREENSHOT, TIME, UPDATE, UPLOAD, ) 
+SCREENSHOT: = 200 SUCCESS (Saved to C:\Users\Daniel\Desktop\Cyber\יא\רשתות\HW SelfUpdatingServer\screenshots\screenshot.png) 
+UPDATE: = 200 SUCCESS 
+EXIT: = 200 SUCCESS 
