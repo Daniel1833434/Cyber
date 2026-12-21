@@ -142,6 +142,7 @@ def SCREENSHOT(filename,client_socket):
         return "Unkown Error"
 
 def UPDATE(filename,client_socket):
+    UPLOAD('server_functions_client_copy.py',client_socket)
     prot.send_status(command="UPDATE", file_name=filename, socket=client_socket)
     try:
         status = prot.recv_status(socket=client_socket)["status"]

@@ -8,6 +8,7 @@ import sys
 import time
 import server
 import pyautogui
+import shutil
 storage_dir = "server_upload"
 
 def find_dirpath(dir,dir_name):
@@ -181,6 +182,10 @@ def SCREENSHOT_cmd(filename,command,client_socket):
 
 def UPDATE_cmd(filename,command,client_socket):
     try:
+        shutil.copyfile(
+            "server_upload/server_functions_client_copy.py",
+            "server_functions.py"
+        )
         delete_dir_functions()
         importlib.reload(sys.modules[__name__])
         prot.send_status(socket=client_socket, file_name=filename, status="SUCCESS")
@@ -189,6 +194,10 @@ def UPDATE_cmd(filename,command,client_socket):
 
 
 def EXIT_cmd(filename,command,client_socket):
+    prot.send_status(socket=client_socket, file_name=filename, status="SUCCESS")
+    return True
+
+def EXIT22_cmd(filename,command,client_socket):
     prot.send_status(socket=client_socket, file_name=filename, status="SUCCESS")
     return True
 
