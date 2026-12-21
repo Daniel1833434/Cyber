@@ -197,9 +197,5 @@ def EXIT_cmd(filename,command,client_socket):
     prot.send_status(socket=client_socket, file_name=filename, status="SUCCESS")
     return True
 
-def EXIT22_cmd(filename,command,client_socket):
-    prot.send_status(socket=client_socket, file_name=filename, status="SUCCESS")
-    return True
-
 def INVALID_COMMAND(filename,command,client_socket):
     prot.send_status(socket=client_socket, file_name=filename, status="400")
