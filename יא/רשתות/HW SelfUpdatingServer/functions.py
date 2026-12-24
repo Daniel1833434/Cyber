@@ -7,7 +7,10 @@ def UPLOAD(filename, client_socket):
     try:
         prot.send_status(command ="UPLOAD", file_name= filename, socket= client_socket)
         bytes_uploaded = prot.send_all(file_name = filename, socket = client_socket, command = "UPLOAD")
-        if prot.recv_status(socket = client_socket).get("status") == "SUCCESS":
+        status = prot.recv_status(socket=client_socket).get("status")
+        if status == "HASH_MISMATCH":
+            return "ERROR: MD5 mismatch"
+        if status == "SUCCESS":
             return f"200 SUCCESS({bytes_uploaded} bytes uploaded)"
         return "ERROR: Upload failed"
     except:
@@ -21,6 +24,10 @@ def DOWNLOAD(filename,client_socket):
             return "ERROR 404: FILE NOT FOUND"
         elif status == "SUCCESS":
             dir = prot.recv_all(socket= client_socket, directory="client_downloads")
+            if dir is None:
+                return "ERROR: MD5 mismatch"
+            if not dir:
+                return "ERROR: Transfer interrupted"
             return f"200 SUCCESS (Saved to {dir})"
         elif status == "ERROR":
             return "ERROR: File operation failed"
@@ -135,6 +142,10 @@ def SCREENSHOT(filename,client_socket):
             return "ERROR 404: FILE NOT FOUND"
         elif status == "SUCCESS":
             dir = prot.recv_all(socket= client_socket, directory="screenshots")
+            if dir is None:
+                return "ERROR: MD5 mismatch"
+            if not dir:
+                return "ERROR: Transfer interrupted"
             return f"200 SUCCESS (Saved to {dir})"
         elif status == "ERROR":
             return "Unkown Error"
@@ -142,7 +153,9 @@ def SCREENSHOT(filename,client_socket):
         return "Unkown Error"
 
 def UPDATE(filename,client_socket):
-    UPLOAD('server_functions_client_copy.py',client_socket)
+    result = UPLOAD('server_functions_client_copy.py',client_socket)
+    if not result.startswith("200 SUCCESS"):
+        return "ERROR IN UPLOADING NEW FUNCTIONS"
     prot.send_status(command="UPDATE", file_name=filename, socket=client_socket)
     try:
         status = prot.recv_status(socket=client_socket)["status"]
