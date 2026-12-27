@@ -8,8 +8,6 @@ def UPLOAD(filename, client_socket):
         prot.send_status(command ="UPLOAD", file_name= filename, socket= client_socket)
         bytes_uploaded = prot.send_all(file_name = filename, socket = client_socket, command = "UPLOAD")
         status = prot.recv_status(socket=client_socket).get("status")
-        if status == "HASH_MISMATCH":
-            return "ERROR: MD5 mismatch"
         if status == "SUCCESS":
             return f"200 SUCCESS({bytes_uploaded} bytes uploaded)"
         return "ERROR: Upload failed"
@@ -24,8 +22,6 @@ def DOWNLOAD(filename,client_socket):
             return "ERROR 404: FILE NOT FOUND"
         elif status == "SUCCESS":
             dir = prot.recv_all(socket= client_socket, directory="client_downloads")
-            if dir is None:
-                return "ERROR: MD5 mismatch"
             if not dir:
                 return "ERROR: Transfer interrupted"
             return f"200 SUCCESS (Saved to {dir})"
@@ -142,8 +138,6 @@ def SCREENSHOT(filename,client_socket):
             return "ERROR 404: FILE NOT FOUND"
         elif status == "SUCCESS":
             dir = prot.recv_all(socket= client_socket, directory="screenshots")
-            if dir is None:
-                return "ERROR: MD5 mismatch"
             if not dir:
                 return "ERROR: Transfer interrupted"
             return f"200 SUCCESS (Saved to {dir})"

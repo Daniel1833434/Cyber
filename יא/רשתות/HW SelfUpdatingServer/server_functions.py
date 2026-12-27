@@ -57,9 +57,6 @@ def delete_dir_functions():
 
 def UPLOAD_cmd(filename,command, client_socket):
     param = prot.recv_all(socket=client_socket, directory=storage_dir)
-    if param is None:
-        prot.send_status(socket=client_socket, file_name=filename, status="HASH_MISMATCH")
-        return
     if not param:
         raise ConnectionAbortedError("Client disconnected before sending file")
     prot.send_status(socket=client_socket, file_name=param, status="SUCCESS")
@@ -75,17 +72,10 @@ def DOWNLOAD_cmd(filename,command,client_socket):
     if not os.path.isfile(file_path):
         prot.send_status(socket=client_socket, file_name=file_path, status="404")
     else:
-        try:
-            with open(file_path, "rb"):
-                pass
-        except OSError:
-            prot.send_status(socket=client_socket, file_name=file_path, status="ERROR")
-            return
         prot.send_status(socket=client_socket, file_name=file_path, status="SUCCESS")
         result = prot.send_all(socket=client_socket, file_name=file_path, command=command)
         if isinstance(result, str):
             raise ConnectionAbortedError("Download could not start")
-
 def DELETE_cmd(filename,command,client_socket):
     try:
         filedir, filename = filename.rsplit("/", 1)

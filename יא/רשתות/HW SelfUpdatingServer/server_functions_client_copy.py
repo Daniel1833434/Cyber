@@ -57,9 +57,6 @@ def delete_dir_functions():
 
 def UPLOAD_cmd(filename,command, client_socket):
     param = prot.recv_all(socket=client_socket, directory=storage_dir)
-    if param is None:
-        prot.send_status(socket=client_socket, file_name=filename, status="HASH_MISMATCH")
-        return
     if not param:
         raise ConnectionAbortedError("Client disconnected before sending file")
     prot.send_status(socket=client_socket, file_name=param, status="SUCCESS")
